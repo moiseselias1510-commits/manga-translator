@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14161f">
+<title>MangaTradutor — tradução de mangás local e gratuita</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">漫</span><b>MangaTradutor</b></div>
+  <span class="pill">PROCESSAMENTO LOCAL · SEM API DE TRADUÇÃO · SEM CADASTRO</span>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Seu mangá em português, processado no seu navegador.</h1>
+  <p>Envie um PDF em inglês, acompanhe o processamento página a página e baixe um novo PDF
+  traduzido para português brasileiro. Nada é enviado a servidores de tradução — os modelos
+  rodam no seu dispositivo.</p>
+</section>
+
+<section class="card" id="resumeBox" hidden>
+  <b>Processamento anterior encontrado</b>
+  <p id="resumeInfo"></p>
+  <p class="hint">Para retomar, selecione o MESMO arquivo PDF abaixo e clique em "Retomar".</p>
+  <div class="controls">
+    <button id="resumeBtn">Retomar processamento</button>
+    <button id="discardBtn" class="ghost">Descartar</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>1 · Escolha o mangá em PDF</h2>
+  <label class="dropzone" for="pdfFile">
+    <input type="file" id="pdfFile" accept="application/pdf" hidden>
+    <b>Clique para selecionar</b>
+    <small>ou arraste o arquivo aqui</small>
+    <em id="fileLabel">Nenhum arquivo escolhido</em>
+  </label>
+</section>
+
+<section class="card">
+  <h2>2 · Ajustes</h2>
+  <div class="settings">
+    <label>Qualidade
+      <select id="quality">
+        <option value="1.5">Padrão (mais rápido)</option>
+        <option value="2" selected>Alta</option>
+        <option value="2.5">Máxima (exige muita memória)</option>
+      </select>
+    </label>
+    <label>Tamanho do lote (pausa entre páginas)
+      <select id="batchSize">
+        <option value="5">5 (dispositivos modestos)</option>
+        <option value="8" selected>8</option>
+        <option value="10">10</option>
+      </select>
+    </label>
+    <label>Efeitos sonoros e texto solto
+      <select id="sfxMode">
+        <option value="keep" selected>Preservar originais</option>
+        <option value="translate">Traduzir também</option>
+      </select>
+    </label>
+    <label>Limpeza de fundo (experimental)
+      <select id="inpaintMode">
+        <option value="telea" selected>Clássica (rápida, boa em balões claros)</option>
+        <option value="lama" disabled>LaMa neural (em validação; ainda indisponível)</option>
+      </select>
+    </label>
+  </div>
+  <p class="hint" id="modelHint">Modelos: detector de balões e tradutor EN→PT são baixados na primeira utilização e podem ficar no cache do navegador.</p>
+  <div class="dl" id="modelDownload" hidden>
+    <span id="modelDownloadText">Baixando modelo…</span>
+    <div class="progressBar small"><div id="modelDownloadBar"></div></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3 · Processar</h2>
+  <button id="startBtn" disabled>Iniciar tradução</button>
+  <div class="progressWrap">
+    <div class="progressBar"><div id="progressBar"></div></div>
+    <div class="progressMeta">
+      <span id="progressText">0/0 páginas · 0%</span>
+      <span id="statusLine">Aguardando início…</span>
+    </div>
+    <p class="hint" id="stageLine">Etapa: —</p>
+    <div class="counters">
+      <span>✅ <b id="doneCount">0</b> concluídas</span>
+      <span>⏳ <b id="pendingCount">0</b> restantes</span>
+      <span>⚠️ <b id="failedCount">0</b> com erro</span>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="pauseBtn" class="ghost">Pausar</button>
+    <button id="resumeRunBtn" class="ghost">Continuar</button>
+    <button id="cancelBtn" class="ghost">Cancelar</button>
+  </div>
+  <ul id="log" class="log"></ul>
+</section>
+
+<section class="card">
+  <h2>4 · Revisão e exportação</h2>
+  <div class="exportRow">
+    <input id="pageRange" placeholder="Intervalo opcional, ex.: 1-20" inputmode="numeric">
+    <button id="exportBtn" disabled>Baixar PDF traduzido</button>
+  </div>
+  <div id="pageGrid" class="pageGrid"></div>
+  <div id="editor" class="editor" hidden></div>
+</section>
+
+<section class="card fine">
+  <h2>Sobre qualidade e limites</h2>
+  <ul>
+    <li>Não há garantia de tradução perfeita: modelos locais podem errar piadas, expressões e referências culturais.</li>
+    <li>O texto do PDF final não é selecionável — as páginas são reconstruídas como imagens.</li>
+    <li>A velocidade depende do hardware; recomendado em computadores com 8–16 GB de RAM.</li>
+    <li>As páginas concluídas ficam salvas no navegador; para retomar, selecione o mesmo PDF.</li>
+    <li>Páginas com erro podem ser refeitas rodando novamente com o mesmo PDF — só elas serão reprocessadas.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  Roda 100% no navegador · GitHub Pages hospeda apenas os arquivos ·
+  Modelos: <a href="https://huggingface.co/OptimaMT/en-pt">OptimaMT/en-pt</a> (CC BY 4.0),
+  <a href="https://huggingface.co/ogkalu/comic-text-and-bubble-detector">ogkalu/comic-text-and-bubble-detector</a> ·
+  veja <a href="THIRD_PARTY_NOTICES.md">avisos de terceiros</a>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
