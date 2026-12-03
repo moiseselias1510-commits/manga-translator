@@ -24,3 +24,4 @@ export async function buildPdf(pages,onProgress,range=null) {
   return doc;
 }
 export function savePdf(doc,name="manga-traduzido-ptbr.pdf"){doc.save(name);}
+ 
