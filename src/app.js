@@ -1,7 +1,7 @@
 import { Pipeline, fileFingerprint } from "./pipeline.js";
 import { getPages, listJobs, getJob, deleteJob } from "./idb.js";
 import { buildPdf, savePdf } from "./export.js";
-import { recomposeFromClean } from "./render.js";
+import { recomposeFromClean } from "./render.js"; 
 
 const $=id=>document.getElementById(id);
 let pipeline=null,currentFile=null,running=false,pendingResume=null,activeJobId=null;
