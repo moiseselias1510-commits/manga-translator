@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14161f"><title>MangaTradutor — EN → PT-BR</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<header><div><h1>MangaTradutor</h1><p>Traduza mangás em PDF localmente no navegador</p></div><span class="privacy">Processamento no seu dispositivo</span></header>
+<main>
+<section class="card"><h2>1. Escolha o PDF</h2><label class="drop" for="pdfFile"><strong>Selecionar arquivo PDF</strong><span id="fileLabel">Nenhum arquivo selecionado</span></label><input id="pdfFile" type="file" accept="application/pdf"></section>
+<section class="card"><h2>2. Configurações</h2><div class="settings">
+<label>Qualidade<select id="quality"><option value="1.5">Padrão (1,5×)</option><option value="2" selected>Alta (2×)</option><option value="2.5">Muito alta (2,5×)</option></select></label>
+<label>Páginas por lote<select id="batchSize"><option>5</option><option selected>8</option><option>10</option></select></label>
+<label>Efeitos sonoros<select id="sfxMode"><option value="translate">Traduzir também</option><option value="keep">Manter original</option></select></label>
+<label>Limpeza<select id="inpaintMode"><option value="telea">OpenCV Telea (recomendado)</option><option value="lama" disabled>LaMa (indisponível nesta versão)</option></select></label>
+</div><p class="hint">Os modelos são baixados na primeira utilização. O PDF e os textos permanecem no navegador; é necessária internet para baixar as bibliotecas e os modelos.</p></section>
+<section class="card"><h2>3. Processamento</h2><div class="actions"><button id="startBtn" disabled>Iniciar tradução</button><button id="pauseBtn" class="secondary">Pausar</button><button id="resumeRunBtn" class="secondary">Continuar</button><button id="cancelBtn" class="danger">Cancelar</button></div><p id="statusLine">Selecione um PDF para começar.</p><div class="progress"><div id="progressBar"></div></div><div class="stats"><span><b id="progressText">0/0 páginas · 0%</b></span><span>Concluídas: <b id="doneCount">0</b></span><span>Pendentes: <b id="pendingCount">0</b></span></div><ul id="log" aria-live="polite"></ul><div id="resumeBox" hidden><p id="resumeInfo"></p><button id="resumeBtn">Preparar retomada</button><button id="discardBtn" class="secondary">Ignorar</button></div></section>
+<section class="card"><h2>4. Revisão e exportação</h2><div id="pageGrid" class="pageGrid"></div><div id="editor" hidden></div><label class="range">Intervalo de páginas (opcional) <input id="pageRange" placeholder="Ex.: 1-20"></label><button id="exportBtn" disabled>Exportar PDF traduzido</button></section>
+<section class="card note"><h2>Limitações</h2><p>OCR e tradução podem errar fontes estilizadas, textos verticais, piadas e expressões. Revise as páginas antes de exportar. O PDF final é reconstruído como imagem, portanto o texto não será selecionável. O desempenho depende da memória e do processador disponíveis.</p></section>
+</main><footer>Projeto gratuito e de código aberto · GitHub Pages</footer>
+<script type="module" src="./src/app.js"></script>
+</body></html>
