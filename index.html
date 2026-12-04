@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14161f">
 <title>MangaTradutor — tradução de mangás local e gratuita</title>
+<!-- favicon inline: evita o 404 de /favicon.ico no console -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c6cf6'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='white'%3E%E6%BC%AB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -66,8 +68,15 @@
     </label>
     <label>Limpeza de fundo (experimental)
       <select id="inpaintMode">
-        <option value="telea" selected>Clássica (rápida, boa em balões claros)</option>
+        <option value="telea" selected>Clássica (rápida, roda em Worker)</option>
         <option value="lama" disabled>LaMa neural (em validação; ainda indisponível)</option>
+      </select>
+    </label>
+    <label>Processamento
+      <select id="deviceMode">
+        <option value="auto" selected>Automático (usa WebGPU se existir)</option>
+        <option value="webgpu">Forçar WebGPU (GPU)</option>
+        <option value="wasm">Forçar WebAssembly (CPU)</option>
       </select>
     </label>
   </div>
@@ -120,6 +129,7 @@
     <li>A velocidade depende do hardware; recomendado em computadores com 8–16 GB de RAM.</li>
     <li>As páginas concluídas ficam salvas no navegador; para retomar, selecione o mesmo PDF.</li>
     <li>Páginas com erro podem ser refeitas rodando novamente com o mesmo PDF — só elas serão reprocessadas.</li>
+    <li>A limpeza do fundo roda em um Web Worker separado; se ela falhar, o app avisa no log e continua com a página original.</li>
   </ul>
 </section>
 </main>
