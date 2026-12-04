@@ -57,6 +57,6 @@ export async function ocrRegions(bitmap, regions, onProgress) {
       if (onProgress) onProgress(i / regions.length, `OCR: região ${i + 1}/${regions.length}`);
     });
     if (/[A-Za-z]{2}/.test(text)) out.push({ ...r, text });
-  }
+  } 
   return out;
 }
