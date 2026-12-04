@@ -51,3 +51,4 @@ export const CDNS = {
   // Dados de OCR em inglês (melhor qualidade) servidos pela própria Tesseract.js.
   engTraineddata: "https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int/eng.traineddata.gz",
 };
+ 
