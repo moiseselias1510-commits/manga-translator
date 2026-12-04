@@ -12,4 +12,6 @@
   "engines": {
     "node": ">=18"
   }
+  "check": "node --check src/app.js && node --check src/pipeline.js && node --check src/pdfio.js && node --check src/ocr.js && node --check src/inpaint.js && node --check src/inpainttiles.js && node --check src/render.js && node --check src/textfit.js && node --check src/export.js && node --check src/idb.js && node --check src/queue.js && node --check workers/detector.worker.js && node --check workers/inpaint.worker.js && node --check workers/translator.worker.js && node --check models/models.config.js && node --check models/models.config.classic.js"
+
 }
